@@ -1,0 +1,14 @@
+{
+  "name": "leo-ratri-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern animated personal portfolio and admin dashboard for Leo_Ratri",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node -e \"const { spawn } = require('child_process'); const opts = { stdio: 'inherit', shell: true }; const s = spawn('npm', ['--prefix', 'server', 'run', 'dev'], opts); const c = spawn('npm', ['--prefix', 'client', 'run', 'dev'], opts); process.on('SIGINT', () => { s.kill(); c.kill(); process.exit(); });\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  }
+}
